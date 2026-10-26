@@ -44,6 +44,20 @@ RAM while solving and almost nothing when idle.
 
 ### Anywhere Docker runs
 
+A prebuilt multi-arch image (`amd64`/`arm64`) is published from this repository on
+every change, so building it is optional:
+
+```bash
+docker run -d --name slider-solver \
+    -p 8080:8080 \
+    -e SOLVER_TOKEN='pick-something-long' \
+    -v xpeng-solver-debug:/data/debug \
+    ghcr.io/xpengtoolkit/xpeng-slider-solver:latest
+```
+
+Tags are the app versions (`:0.1.2`, ...); `:latest` tracks the newest. Or build it
+yourself:
+
 ```bash
 docker build -t xpeng-slider-solver ./slider_solver
 docker run -d --name slider-solver \
