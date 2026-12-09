@@ -1,5 +1,5 @@
 name: XPENG slider solver
-version: "0.1.2"
+version: "0.1.3"
 slug: xpeng_slider_solver
 description: >-
   Solves the XPENG login slider captcha (NetEase Yidun) headlessly, so an install
