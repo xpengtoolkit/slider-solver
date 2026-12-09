@@ -4,12 +4,13 @@
 #
 # Bump this tag and package.json's playwright-core together: the browser in the
 # image and the client library must be the same version.
-FROM mcr.microsoft.com/playwright:v1.49.1-jammy
+# Pinned by digest (the multi-arch list behind the tag on 2026-12-09).
+FROM mcr.microsoft.com/playwright:v1.49.1-jammy@sha256:019b822658965bf5f6d509472802797554360f2940e677b2afb0f17748d0d0e3
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install --omit=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts
 
 COPY solver.mjs server.mjs run.sh ./
 RUN chmod +x /app/run.sh
