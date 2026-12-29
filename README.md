@@ -38,9 +38,10 @@ Set `solver_token` in the add-on's Configuration tab and start it. It is then
 reachable at `http://<your-ha-host>:8080`, has a small status panel in the
 sidebar, and keeps its debug artifacts under `/data/debug` (persistent).
 
-Notes for the add-on: Chromium is in the image, so expect a 1-2 GB build the
-first time; `amd64` and `aarch64` only; one solve at a time, a few hundred MB of
-RAM while solving and almost nothing when idle.
+Notes for the add-on: the app pulls the published `ghcr.io/xpengtoolkit/xpeng-slider-solver`
+image (tagged with its version) instead of building here, so nothing is compiled on the
+host and a Home Assistant backup carries no image; `amd64` and `aarch64` only; one solve
+at a time, a few hundred MB of RAM while solving and almost nothing when idle.
 
 ### Anywhere Docker runs
 
